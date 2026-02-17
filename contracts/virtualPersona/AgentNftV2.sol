@@ -140,6 +140,9 @@ contract AgentNftV2 is
 
     function _validatorScoreOf(uint256 virtualId, address account) internal view returns (uint256) {
         VirtualInfo memory info = virtualInfos[virtualId];
+        if (info.dao == address(0)) {
+            return 0;
+        }
         IAgentDAO dao = IAgentDAO(info.dao);
         return dao.scoreOf(account);
     }
@@ -150,12 +153,18 @@ contract AgentNftV2 is
         uint256 timepoint
     ) internal view returns (uint256) {
         VirtualInfo memory info = virtualInfos[virtualId];
+        if (info.dao == address(0)) {
+            return 0;
+        }
         IAgentDAO dao = IAgentDAO(info.dao);
         return dao.getPastScore(account, timepoint);
     }
 
     function totalProposals(uint256 virtualId) public view returns (uint256) {
         VirtualInfo memory info = virtualInfos[virtualId];
+        if (info.dao == address(0)) {
+            return 0;
+        }
         IAgentDAO dao = IAgentDAO(info.dao);
         return dao.proposalCount();
     }
